@@ -10,6 +10,7 @@ import img8 from './assets/8.webp'
 import dgLogo from './assets/dg-logo.webp'
 import portrait from './assets/sai-portrait.webp'
 import howIWork from './assets/how-i-work-3d.webp'
+import manamPoster from './assets/manam-poster.webp'
 
 // Served from public/Sai-Dileep-Pydipati.pdf for reliable downloads in every browser
 export const resume = '/Sai-Dileep-Pydipati.pdf'
@@ -26,7 +27,7 @@ export const contact = {
 }
 export const contactEmail = contact.email
 
-export { dgLogo, portrait, howIWork }
+export { dgLogo, portrait, howIWork, manamPoster }
 export const images = [img0, img1, img8, img3, img6, img7, img4, img5, img2]
 
 export const roles=[["Vcube Software Solutions","Digital Marketing Specialist"],["Wipro","Content Reviewer"],["HoneeyyGroups","Senior SEO Executive"],["Cenetri Publishing Group","Associate Program Coordinator"],["Omics International","Program Coordinator"],["Virtual Associates","UI Front-End Developer"],["Vertex Customer Management","Business Associate"]]

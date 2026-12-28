@@ -4,6 +4,7 @@ import Hero from './components/Hero.jsx'
 import Stats from './components/Stats.jsx'
 import Modal from './components/Modal.jsx'
 import Contact from './components/Contact.jsx'
+import ManamEvents from './components/ManamEvents.jsx'
 import { Projects, Expertise, Experience, Creative } from './components/Sections.jsx'
 
 export default function App() {
@@ -19,6 +20,7 @@ export default function App() {
         <Expertise />
         <Experience />
         <Creative />
+        <ManamEvents />
         <Contact />
       </main>
       <footer className="wrap">
