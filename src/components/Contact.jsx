@@ -7,7 +7,7 @@ const services = [
   'Google Ads & Meta Ads',
   'Branding & Web Development',
   'Social Media & AI Content',
-  'Event Management (MANAM)',
+  'Video Editing & Graphic Designing',
   'Full-Time / Advisory Role',
   'General Enquiry',
 ]

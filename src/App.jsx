@@ -5,6 +5,7 @@ import Stats from './components/Stats.jsx'
 import Modal from './components/Modal.jsx'
 import Contact from './components/Contact.jsx'
 import ManamEvents from './components/ManamEvents.jsx'
+import Team from './components/Team.jsx'
 import { Projects, Expertise, Experience, Creative } from './components/Sections.jsx'
 
 export default function App() {
@@ -19,6 +20,7 @@ export default function App() {
         <Projects onSelect={index => setModal({ type: 'project', index })} />
         <Expertise />
         <Experience />
+        <Team />
         <Creative />
         <ManamEvents />
         <Contact />
