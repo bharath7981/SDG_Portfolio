@@ -223,7 +223,7 @@ export default function Contact() {
             </select>
           </label>
 
-          <label className="field">
+          <label className="field field-grow">
             <span>Project details</span>
             <textarea
               name="message"

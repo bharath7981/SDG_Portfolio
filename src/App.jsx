@@ -18,7 +18,7 @@ export default function App() {
         <Projects onSelect={index => setModal({ type: 'project', index })} />
         <Expertise />
         <Experience />
-        <Creative onSelect={index => setModal({ type: 'category', index })} />
+        <Creative />
         <Contact />
       </main>
       <footer className="wrap">
