@@ -28,6 +28,13 @@ function buildMessage({ name, email, service, message }) {
   ].join('\n')
 }
 
+function gmailComposeUrl({ to, subject = '', body = '' }) {
+  const params = new URLSearchParams({ view: 'cm', fs: '1', to })
+  if (subject) params.set('su', subject)
+  if (body) params.set('body', body)
+  return `https://mail.google.com/mail/?${params.toString()}`
+}
+
 export default function Contact() {
   const [form, setForm] = useState({
     name: '',
@@ -45,9 +52,11 @@ export default function Contact() {
       label: 'Email',
       value: contact.email,
       placeholder: 'Add contact.email in src/data.js',
-      href: contact.email ? `mailto:${contact.email}?subject=Project%20enquiry` : '',
+      href: contact.email
+        ? gmailComposeUrl({ to: contact.email, subject: 'Project enquiry' })
+        : '',
       icon: icons.mail,
-      external: false,
+      external: true,
     },
     {
       key: 'phone',
@@ -115,10 +124,13 @@ export default function Contact() {
     }
 
     if (contact.email) {
-      const subject = encodeURIComponent(`${payload.service} enquiry from ${payload.name}`)
-      const body = encodeURIComponent(buildMessage(payload))
-      window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`
-      setStatus({ type: 'success', text: 'Opening your email app with a pre-filled draft.' })
+      const url = gmailComposeUrl({
+        to: contact.email,
+        subject: `${payload.service} enquiry from ${payload.name}`,
+        body: buildMessage(payload),
+      })
+      window.open(url, '_blank', 'noopener,noreferrer')
+      setStatus({ type: 'success', text: 'Opening Gmail with a pre-filled draft.' })
       return
     }
 
@@ -245,7 +257,7 @@ export default function Contact() {
                 {contact.formEndpoint
                   ? 'Sends directly via form endpoint.'
                   : contact.email
-                    ? 'Opens a pre-filled email draft.'
+                    ? 'Opens Gmail with a pre-filled draft.'
                     : 'Copies your enquiry until email or endpoint is set.'}
               </span>
             )}
